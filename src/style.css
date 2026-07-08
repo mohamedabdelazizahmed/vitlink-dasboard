@@ -1,0 +1,113 @@
+/* Global Premium Styles */
+:root {
+  /* Typography System */
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  
+  /* Fixed Type Scale (Ratio ~1.2) */
+  --text-xs: 0.75rem;    /* 12px - Legal, tiny labels */
+  --text-sm: 0.875rem;   /* 14px - Captions, secondary UI */
+  --text-base: 1rem;     /* 16px - Body text */
+  --text-md: 1.2rem;     /* 19.2px - Subheadings */
+  --text-lg: 1.44rem;    /* 23px - Section headings */
+  --text-xl: 2rem;       /* 32px - Page titles */
+
+  /* Line Heights */
+  --lh-tight: 1.2;       /* Headings */
+  --lh-base: 1.5;        /* Body */
+  --lh-loose: 1.7;       /* Long prose */
+
+  /* Spacing System (4pt base) */
+  --space-xs: 0.25rem;    /* 4px */
+  --space-sm: 0.5rem;     /* 8px */
+  --space-md: 0.75rem;    /* 12px */
+  --space-lg: 1rem;       /* 16px */
+  --space-xl: 1.5rem;     /* 24px */
+  --space-2xl: 2rem;      /* 32px */
+  --space-3xl: 3rem;      /* 48px */
+  --space-4xl: 4rem;      /* 64px */
+
+  /* Semantic Colors - Brand Tinted Neutrals (Hue 250) */
+  --color-border-subtle: oklch(92% 0.01 250);
+  --color-border-muted: oklch(88% 0.02 250);
+  --color-surface-muted: oklch(98% 0.01 250);
+  --color-surface-variant: oklch(96% 0.02 250);
+  --color-ink-muted: oklch(60% 0.02 250);
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.dark-mode {
+  /* Semantic Colors - Brand Tinted Neutrals (Hue 250) */
+  --color-border-subtle: oklch(25% 0.02 250);
+  --color-border-muted: oklch(22% 0.03 250);
+  --color-surface-muted: oklch(18% 0.02 250);
+  --color-surface-variant: oklch(20% 0.03 250);
+  --color-ink-muted: oklch(70% 0.02 250);
+
+  --glass-bg: rgba(30, 30, 30, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
+}
+
+/* Hardening Utilities */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wrap-break {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+}
+
+.premium-shadow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.rounded-premium {
+  border-radius: 12px !important;
+}
+
+body {
+  font-family: var(--font-main) !important;
+  font-size: var(--text-base);
+  line-height: var(--lh-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
